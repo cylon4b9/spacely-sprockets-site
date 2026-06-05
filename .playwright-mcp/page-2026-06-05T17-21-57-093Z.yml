@@ -1,0 +1,88 @@
+- generic [active] [ref=e1]:
+    - banner [ref=e2]:
+        - link "◎ Spacely Sprockets" [ref=e3] [cursor=pointer]:
+            - /url: "#top"
+        - navigation [ref=e4]:
+            - link "What we make" [ref=e5] [cursor=pointer]:
+                - /url: "#what"
+            - link "Why Spacely" [ref=e6] [cursor=pointer]:
+                - /url: "#why"
+            - link "Who we serve" [ref=e7] [cursor=pointer]:
+                - /url: "#who"
+            - link "Request a quote" [ref=e8] [cursor=pointer]:
+                - /url: "#rfq"
+    - main [ref=e9]:
+        - generic [ref=e10]:
+            - paragraph [ref=e11]: Space-first precision hardware
+            - heading "Flight-grade sprockets, built for space." [level=1] [ref=e12]
+            - paragraph [ref=e13]: To spacecraft tolerances, delivered on the cadence your build schedule actually runs on. Designed for the orbital environment from the first cut — not catalog parts re-sold to space.
+            - generic [ref=e14]:
+                - link "Request a quote" [ref=e15] [cursor=pointer]:
+                    - /url: "#rfq"
+                - link "What we make" [ref=e16] [cursor=pointer]:
+                    - /url: "#what"
+            - paragraph [ref=e17]: New venture, pre-qualification stage. We publish a capability only once it is verified — no flight-heritage or certification claims until they are real.
+        - generic [ref=e18]:
+            - generic [ref=e19]:
+                - text: 01 / What we make
+                - heading "Precision sprockets, engineered space-first." [level=2] [ref=e20]
+            - paragraph [ref=e21]: "Spacecraft mechanisms run on precision sprockets — but most are repurposed from industrial catalogs, not designed for the orbital environment or modern build cadences. Spacely builds sprockets for spacecraft drivetrains and mechanisms space-first: engineered for the orbital environment from the first cut, and designed to ship with the traceability an OEM's qualification can absorb."
+        - generic [ref=e22]:
+            - generic [ref=e23]:
+                - text: 02 / Why Spacely
+                - heading "Three things to remember." [level=2] [ref=e24]
+            - generic [ref=e25]:
+                - article [ref=e26]:
+                    - heading "Space-first, not industrial-leftover" [level=3] [ref=e27]
+                    - paragraph [ref=e28]: Designed for the orbital environment from the first cut — not generic catalog parts re-sold to space.
+                - article [ref=e29]:
+                    - heading "Spec-true & traceable" [level=3] [ref=e30]
+                    - paragraph [ref=e31]: "Our commitment: every part ships to a verifiable tolerance with a material and lot traceability trail your qualification can absorb — specifics published only once data backs them."
+                - article [ref=e32]:
+                    - heading "Built to your build cadence" [level=3] [ref=e33]
+                    - paragraph [ref=e34]: Aimed at the timeline NewSpace programs actually move at — speed without cutting the spec.
+            - paragraph [ref=e35]: Capabilities — tolerance class, materials, environmental qualification, certifications, and lead times — publish here as each is verified. We lead with category position until then.
+        - generic [ref=e36]:
+            - generic [ref=e37]:
+                - text: 03 / Who we serve
+                - heading "Built for the people who fly hardware." [level=2] [ref=e38]
+            - list [ref=e39]:
+                - listitem [ref=e40]:
+                    - strong [ref=e41]: Spacecraft & satellite OEMs
+                    - text: — platform builders qualifying drivetrain and mechanism components.
+                - listitem [ref=e42]:
+                    - strong [ref=e43]: Satellite integrators & constellation builders
+                    - text: — high-cadence smallsat programs needing repeatable batch quality.
+                - listitem [ref=e44]:
+                    - strong [ref=e45]: Defense space-program suppliers
+                    - text: — teams that need a qualified, traceable domestic second-source.
+        - generic [ref=e46]:
+            - generic [ref=e47]:
+                - text: 04 / Request a quote
+                - heading "Have a mechanism that needs a sprocket built to spec and on schedule?" [level=2] [ref=e48]
+            - paragraph [ref=e49]: Tell us the application and we will get back to you. The more you can say about tolerance, environment, and cadence, the faster we can scope it.
+            - generic [ref=e50]:
+                - generic [ref=e51]:
+                    - generic [ref=e52]: Name *
+                    - textbox "Name *" [ref=e53]
+                - generic [ref=e54]:
+                    - generic [ref=e55]: Work email *
+                    - textbox "Work email *" [ref=e56]
+                - generic [ref=e57]:
+                    - text: Organization
+                    - textbox "Organization" [ref=e58]
+                - generic [ref=e59]:
+                    - generic [ref=e60]: Application *
+                    - textbox "Application *" [ref=e61]:
+                        - /placeholder: e.g. reaction-wheel drivetrain, solar-array drive, deployment mechanism
+                - generic [ref=e62]:
+                    - text: Details
+                    - textbox "Details" [ref=e63]:
+                        - /placeholder: Tolerance, materials, environment (vacuum / thermal), quantity, and timeline if known.
+                - generic [ref=e64]:
+                    - button "Send request" [ref=e65]
+                    - status
+    - contentinfo [ref=e66]:
+        - generic [ref=e67]:
+            - paragraph [ref=e68]: ◎ Spacely Sprockets
+            - paragraph [ref=e69]: Space-first precision sprockets. New venture, pre-qualification stage — nothing herein constitutes a flight-heritage or certification claim until confirmed.
