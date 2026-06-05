@@ -2,6 +2,7 @@ node_modules/
 dist/
 coverage/
 data/
+.playwright-mcp/
 *.log
 .DS_Store
 .env
