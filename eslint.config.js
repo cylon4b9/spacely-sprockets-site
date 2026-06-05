@@ -2,7 +2,9 @@ import tseslint from "typescript-eslint";
 
 export default tseslint.config(
   {
-    ignores: ["dist/**", "node_modules/**", "coverage/**"],
+    // public/ is browser static assets (plain ES5 + HTML/CSS), not part of the
+    // TypeScript/Node lint surface. Prettier still formats it.
+    ignores: ["dist/**", "node_modules/**", "coverage/**", "public/**"],
   },
   ...tseslint.configs.recommended,
   {

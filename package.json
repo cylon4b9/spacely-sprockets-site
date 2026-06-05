@@ -1,15 +1,15 @@
 {
-  "name": "sprocket",
-  "version": "0.0.0",
+  "name": "spacely-site",
+  "version": "0.1.0",
   "private": true,
-  "description": "Sprocket — Spacely Sprockets core service (v0 scaffold).",
+  "description": "Spacely Sprockets launch website — static landing page + RFQ form backend.",
   "type": "module",
   "engines": {
     "node": ">=22"
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",
-    "start": "node dist/src/index.js",
+    "start": "node dist/src/server.js",
     "test": "tsc -p tsconfig.json && node --test 'dist/test/**/*.test.js'",
     "lint": "eslint .",
     "format": "prettier --write .",

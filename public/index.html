@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Spacely Sprockets — Flight-grade sprockets, built for space</title>
+    <meta
+      name="description"
+      content="Spacely Sprockets makes precision sprockets engineered space-first for spacecraft drivetrains and mechanisms — designed for the orbital environment from the first cut."
+    />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="wordmark" href="#top">
+        <span class="wordmark-mark">◎</span> Spacely <span class="wordmark-thin">Sprockets</span>
+      </a>
+      <nav class="site-nav">
+        <a href="#what">What we make</a>
+        <a href="#why">Why Spacely</a>
+        <a href="#who">Who we serve</a>
+        <a class="nav-cta" href="#rfq">Request a quote</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <!-- HERO -->
+      <section class="hero">
+        <p class="eyebrow">Space-first precision hardware</p>
+        <h1>Flight-grade sprockets, built for space.</h1>
+        <p class="lede">
+          To spacecraft tolerances, delivered on the cadence your build schedule actually runs on.
+          Designed for the orbital environment from the first cut — not catalog parts re-sold to
+          space.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#rfq">Request a quote</a>
+          <a class="btn btn-ghost" href="#what">What we make</a>
+        </div>
+        <p class="hero-note">
+          New venture, pre-qualification stage. We publish a capability only once it is verified —
+          no flight-heritage or certification claims until they are real.
+        </p>
+      </section>
+
+      <!-- WHAT WE MAKE -->
+      <section id="what" class="band">
+        <div class="band-head">
+          <span class="kicker">01 / What we make</span>
+          <h2>Precision sprockets, engineered space-first.</h2>
+        </div>
+        <p class="prose">
+          Spacecraft mechanisms run on precision sprockets — but most are repurposed from industrial
+          catalogs, not designed for the orbital environment or modern build cadences. Spacely
+          builds sprockets for spacecraft drivetrains and mechanisms space-first: engineered for the
+          orbital environment from the first cut, with a quality paper trail an OEM can drop
+          straight into its own qualification.
+        </p>
+      </section>
+
+      <!-- WHY SPACELY -->
+      <section id="why" class="band band-alt">
+        <div class="band-head">
+          <span class="kicker">02 / Why Spacely</span>
+          <h2>Three things to remember.</h2>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <h3>Space-first, not industrial-leftover</h3>
+            <p>
+              Designed for the orbital environment from the first cut — not generic catalog parts
+              re-sold to space.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Spec-true &amp; traceable</h3>
+            <p>
+              Built to ship to a verifiable tolerance with a full material and lot traceability
+              trail your qualification can absorb.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Built to your build cadence</h3>
+            <p>
+              Aimed at the timeline NewSpace programs actually move at — speed without cutting the
+              spec.
+            </p>
+          </article>
+        </div>
+        <p class="microcopy">
+          Capabilities — tolerance class, materials, environmental qualification, certifications,
+          and lead times — publish here as each is verified. We lead with category position until
+          then.
+        </p>
+      </section>
+
+      <!-- WHO WE SERVE -->
+      <section id="who" class="band">
+        <div class="band-head">
+          <span class="kicker">03 / Who we serve</span>
+          <h2>Built for the people who fly hardware.</h2>
+        </div>
+        <ul class="who-list">
+          <li>
+            <strong>Spacecraft &amp; satellite OEMs</strong> — platform builders qualifying
+            drivetrain and mechanism components.
+          </li>
+          <li>
+            <strong>Satellite integrators &amp; constellation builders</strong> — high-cadence
+            smallsat programs needing repeatable batch quality.
+          </li>
+          <li>
+            <strong>Defense space-program suppliers</strong> — teams that need a qualified,
+            traceable domestic second-source.
+          </li>
+        </ul>
+      </section>
+
+      <!-- RFQ -->
+      <section id="rfq" class="band band-rfq">
+        <div class="band-head">
+          <span class="kicker">04 / Request a quote</span>
+          <h2>Have a mechanism that needs a sprocket built to spec and on schedule?</h2>
+        </div>
+        <p class="prose">
+          Tell us the application and we will get back to you. The more you can say about tolerance,
+          environment, and cadence, the faster we can scope it.
+        </p>
+
+        <form id="rfq-form" class="rfq-form" novalidate>
+          <div class="field">
+            <label for="name">Name <span class="req">*</span></label>
+            <input id="name" name="name" type="text" autocomplete="name" maxlength="120" required />
+          </div>
+          <div class="field">
+            <label for="email">Work email <span class="req">*</span></label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              maxlength="254"
+              required
+            />
+          </div>
+          <div class="field">
+            <label for="organization">Organization</label>
+            <input
+              id="organization"
+              name="organization"
+              type="text"
+              autocomplete="organization"
+              maxlength="160"
+            />
+          </div>
+          <div class="field">
+            <label for="application">Application <span class="req">*</span></label>
+            <input
+              id="application"
+              name="application"
+              type="text"
+              maxlength="160"
+              placeholder="e.g. reaction-wheel drivetrain, solar-array drive, deployment mechanism"
+              required
+            />
+          </div>
+          <div class="field field-wide">
+            <label for="message">Details</label>
+            <textarea
+              id="message"
+              name="message"
+              rows="5"
+              maxlength="4000"
+              placeholder="Tolerance, materials, environment (vacuum / thermal), quantity, and timeline if known."
+            ></textarea>
+          </div>
+          <div class="field-wide form-actions">
+            <button type="submit" class="btn btn-primary" id="rfq-submit">Send request</button>
+            <p class="form-status" id="rfq-status" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <p class="footer-mark"><span class="wordmark-mark">◎</span> Spacely Sprockets</p>
+        <p class="footer-fine">
+          Space-first precision sprockets. New venture, pre-qualification stage — nothing herein
+          constitutes a flight-heritage or certification claim until confirmed.
+        </p>
+      </div>
+    </footer>
+
+    <script src="/rfq.js"></script>
+  </body>
+</html>

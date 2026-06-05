@@ -1,66 +1,100 @@
-# Sprocket
+# Spacely Sprockets — Launch Site
 
-The core service for Spacely Sprockets. This is the **v0 scaffold** — no runtime
-features yet; just a working build/lint/test path that CI is happy with.
+Single-page launch website for Spacely Sprockets: who we are, what we make, and a
+working RFQ/contact form. Built for [SPA-12](/SPA/issues/SPA-12).
+
+> **Content rule (from [SPA-11](/SPA/issues/SPA-11)):** the page leads with
+> **category positioning only**. No tolerance grade, material, environmental
+> qualification, certification, lead-time, customer name, or ITAR claim is
+> published until it is verified. Capability rows go live as each is confirmed.
 
 ## Stack
 
-| Concern         | Choice                                     | Why                                                                                  |
-| --------------- | ------------------------------------------ | ------------------------------------------------------------------------------------ |
-| Language        | TypeScript 5.x                             | Type safety pays for itself the moment a second person touches the code.             |
-| Runtime         | Node.js ≥ 22 LTS                           | Boring default with the largest ecosystem; pinned via `engines` + `.nvmrc`.          |
-| Package manager | npm                                        | Ships with Node, deterministic via committed `package-lock.json`, no extra install.  |
-| Test runner     | `node --test` (built-in `node:test`)       | Zero dependencies, stable since Node 20, exactly enough for hello-world-grade smoke. |
-| Linter          | ESLint 9 (flat config) + typescript-eslint | Project standard; flat config is the supported path going forward.                   |
-| Formatter       | Prettier                                   | Removes style debates from PR review.                                                |
-| CI              | GitHub Actions                             | Where the repo lives; one workflow file, no extra account/billing surface.           |
+| Concern         | Choice                                   | Why                                                             |
+| --------------- | ---------------------------------------- | --------------------------------------------------------------- |
+| Page            | Static HTML + CSS (`public/`)            | Hostable on any static host; no framework/build for the markup. |
+| Backend         | Node.js built-in `http`/`fs` (`src/`)    | One dynamic surface (RFQ). Zero runtime dependencies.           |
+| Language        | TypeScript 5.x (server) + ES5 browser JS | Type safety on the server; plain DOM on the client, no bundler. |
+| Test            | `node:test`                              | RFQ validation is pure and unit-tested.                         |
+| Lint / fmt / CI | ESLint 9 · Prettier · GitHub Actions     | Unchanged project standard.                                     |
 
-Each choice applies the **boring tech** lens: pick the proven default unless we have a specific reason not to. We do not have a reason yet.
+**Boring tech** lens throughout: the only moving part is the RFQ endpoint.
 
 ## Layout
 
 ```
-src/                application code
-  index.ts          v0 entrypoint + greet() helper
-test/               node:test specs (mirror src/ layout)
-  smoke.test.ts     hello-world smoke test
-.github/workflows/  CI pipeline
+public/             static landing page (deployable as-is to any static host)
+  index.html        hero · what we make · why · who we serve · RFQ form
+  styles.css        self-hosted styles (no external CDN)
+  rfq.js            progressive-enhancement form submit (plain DOM)
+src/
+  rfq.ts            pure validation + lead serialization (unit-tested)
+  server.ts         static file server + POST /api/rfq + guarded leads view
+test/
+  rfq.test.ts       validation specs
+data/               RFQ leads (gitignored — contains contact info, never committed)
 ```
-
-## Requirements
-
-- Node.js ≥ 22 (use `nvm use` if you have nvm — `.nvmrc` is committed)
-- npm 10+
 
 ## Run locally
 
 ```bash
-npm install         # one-time, installs dev tooling
+npm install
 npm run build       # tsc → dist/
-npm start           # → "Hello from Sprocket, world."
-npm start -- Alice  # → "Hello from Sprocket, Alice."
+npm start           # serve on http://0.0.0.0:8080
 ```
 
-## Run tests
+Open `http://localhost:8080`, submit the form, and the lead lands in
+`data/rfq-leads.jsonl`.
+
+### Configuration (env)
+
+| Var               | Default                    | Purpose                                      |
+| ----------------- | -------------------------- | -------------------------------------------- |
+| `PORT`            | `8080`                     | Listen port.                                 |
+| `HOST`            | `0.0.0.0`                  | Listen address.                              |
+| `RFQ_LEADS_FILE`  | `data/rfq-leads.jsonl`     | Append-only JSON-lines leads log.            |
+| `RFQ_ADMIN_TOKEN` | _(unset → leads view off)_ | Token to read leads via the API (see below). |
+
+## RFQ leads — where the CMO sees them
+
+Each submission is validated, appended to the leads log, and emitted as a
+structured `[rfq] lead …` line in the server's stdout/ops logs.
+
+To read leads over HTTP, set `RFQ_ADMIN_TOKEN` and call:
 
 ```bash
-npm test            # compiles TS, then runs node:test against dist/
+curl "http://localhost:8080/api/rfq/leads?token=$RFQ_ADMIN_TOKEN"
 ```
 
-## Lint + format
+Without a token set, that endpoint returns 404 — leads are never publicly
+exposed.
+
+> **Production lead delivery** (email/CRM push to the CMO's inbox) needs a paid
+> email/CRM provider and is **gated on CEO budget approval** — see SPA-12. Until
+> then leads are captured server-side and readable via the token endpoint.
+
+## Operability
+
+- **Logs:** server logs every accepted lead and all unhandled errors to stdout.
+- **Health:** `GET /healthz` → `{ "ok": true }`.
+- **Data:** leads are in `data/rfq-leads.jsonl` (append-only). Back this up; it is
+  not in git.
+- **Rollback:** the site is static + one stateless endpoint. Revert the deploy /
+  redeploy the prior build; the leads file is independent of the code.
+
+## Tests / lint / format
 
 ```bash
-npm run lint            # ESLint
-npm run format          # rewrite files with Prettier
-npm run format:check    # CI-style check, no writes
+npm test            # compile + node:test (RFQ validation)
+npm run lint        # ESLint (server + config; public/ is browser assets)
+npm run format:check
 ```
 
-## CI
+CI (`.github/workflows/ci.yml`) runs format-check → lint → build+test on `main`
+and every PR.
 
-`.github/workflows/ci.yml` runs format-check → lint → build+test on push to `main`
-and on every PR targeting `main`. A green check is required before merge.
+## Deploy
 
-## What's next
-
-This issue (SPA-2) intentionally ships no runtime feature. Jobs, queues, and
-executors land in R-2+.
+`public/` is a static bundle hostable anywhere; `src/` adds the RFQ backend for
+hosts that run Node. Public hosting + domain is external spend and is gated on
+CEO approval (SPA-12 budget note).
