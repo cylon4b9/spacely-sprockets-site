@@ -1,0 +1,25 @@
+# Cloudflare Pages config for the Spacely Sprockets launch site.
+#
+# Pages serves public/ as static assets and turns functions/ into serverless
+# routes (POST /api/rfq, GET /api/rfq/leads). Connecting the GitHub repo
+# cylon4b9/spacely-sprockets-site in the Cloudflare dashboard is enough to
+# deploy on push; this file documents the build for `wrangler pages` users and
+# local `wrangler pages dev`.
+name = "spacely-sprockets-site"
+pages_build_output_dir = "public"
+compatibility_date = "2025-09-01"
+
+# Optional durable leads store (powers GET /api/rfq/leads). Create with:
+#   npx wrangler kv namespace create LEADS
+# then paste the returned id below and uncomment. Without it, leads are
+# captured via email forwarding only.
+# [[kv_namespaces]]
+# binding = "LEADS"
+# id = "<your-kv-namespace-id>"
+
+# Secrets/vars (set in dashboard → Settings → Environment variables, or via
+# `npx wrangler pages secret put NAME`) — see DEPLOY.md:
+#   RESEND_API_KEY    transactional email key
+#   LEAD_TO_EMAIL     me@pkinney.dev
+#   LEAD_FROM_EMAIL   rfq@spacelysprockets.com (verified sender)
+#   RFQ_ADMIN_TOKEN   long random string guarding the leads view
